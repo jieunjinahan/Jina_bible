@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>교리공부 노트: 기독교의 본질</title>
+    <!-- 구글 폰트 적용 (나눔 고딕, 나눔 명조) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #b89c6a;
+            --bg-color: #f8f7f4;
+            --card-bg: #ffffff;
+            --text-color: #2c2c2c;
+            --text-muted: #666666;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            padding: 16px 12px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            border: 1px solid #eae6df;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        header::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent-color);
+            margin: 12px auto 0;
+        }
+
+        .date {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            word-break: keep-all;
+        }
+
+        .content {
+            padding: 30px 20px;
+        }
+
+        section {
+            margin-bottom: 35px;
+        }
+
+        section:last-of-type {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid #f1ede4;
+            padding-bottom: 8px;
+        }
+
+        h2 span {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        .definition-box {
+            background: #fdfcf9;
+            border-left: 4px solid var(--accent-color);
+            padding: 18px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 20px;
+        }
+
+        .definition-box .wrong {
+            color: #d9534f;
+            text-decoration: line-through;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .definition-box .right {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .definition-box .desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+            word-break: keep-all;
+        }
+
+        /* Trinity Grid */
+        .trinity-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .trinity-card {
+            background: #fdfdfd;
+            padding: 12px 8px;
+            text-align: center;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .trinity-card .role {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .trinity-card .name {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 0.95rem;
+        }
+
+        /* Evidence Cards */
+        .evidence-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .evidence-card {
+            background: #faf9f6;
+            border: 1px solid #f2eee9;
+            border-radius: 10px;
+            padding: 18px;
+            position: relative;
+        }
+
+        .evidence-num {
+            background: var(--accent-color);
+            color: white;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .evidence-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 6px;
+            color: var(--primary-color);
+        }
+
+        .evidence-title span {
+            color: #e74c3c;
+            border-bottom: 1px solid #e74c3c;
+        }
+
+        .evidence-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            word-break: keep-all;
+        }
+
+        .evidence-scripture {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            font-weight: 700;
+            background: #fff;
+            border: 1px solid #eae2d5;
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+
+        /* Conclusion Box */
+        .conclusion-box {
+            background: var(--primary-color);
+            color: #ffffff;
+            padding: 25px 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .conclusion-title {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 1.15rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .conclusion-text {
+            font-size: 0.95rem;
+            font-weight: 300;
+            line-height: 1.6;
+            word-break: keep-all;
+        }
+
+        .conclusion-text strong {
+            color: #fff;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .footer-note {
+            background: #fcfbf9;
+            border: 1px dashed var(--accent-color);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            text-align: center;
+            color: var(--text-muted);
+            word-break: keep-all;
+        }
+        
+        /* Reflection Box */
+        .reflection-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .reflection-item {
+            background: #fdfdfd;
+            border: 1px solid #eae6df;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 18px;
+        }
+        
+        .reflection-item strong {
+            display: block;
+            font-size: 1.05rem;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+        
+        .reflection-item p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            word-break: keep-all;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.75rem;
+            color: #999;
+            border-top: 1px solid #f1ede4;
+            background: #faf9f6;
+        }
+
+        /* Responsive on small screen */
+        @media (max-width: 480px) {
+            .trinity-container {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+            .trinity-card {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 10px 16px;
+            }
+            .trinity-card .role {
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="date">7월 14일 교리공부</div>
+        <h1>기독교의 본질</h1>
+    </header>
+
+    <div class="content">
+        <!-- Section 1 -->
+        <section>
+            <h2><span>01</span> 기독교는 무엇을 믿는가?</h2>
+            <div class="definition-box">
+                <div class="wrong">✕ 하나님을 믿는 종교?</div>
+                <div class="right">✓ '그리스도(예수님)'를 믿는 종교</div>
+                <div class="desc">
+                    단순히 유일신 하나님만을 고백하는 것을 넘어, 예수님을 세상의 구원자이자 참 하나님으로 고백하고 믿는 것이 기독교의 본질입니다.
+                </div>
+            </div>
+
+            <div class="trinity-container">
+                <div class="trinity-card">
+                    <div class="role">성부</div>
+                    <div class="name">하나님</div>
+                </div>
+                <div class="trinity-card">
+                    <div class="role">성자</div>
+                    <div class="name">예수님</div>
+                </div>
+                <div class="trinity-card">
+                    <div class="role">성령</div>
+                    <div class="name">성령님</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2 -->
+        <section>
+            <h2><span>02</span> 예수님이 하나님이라는 3가지 증거</h2>
+            <div class="evidence-list">
+                <!-- 제자 -->
+                <div class="evidence-card">
+                    <span class="evidence-num">증거 1</span>
+                    <div class="evidence-title">제자들의 마음에 일어난 변화</div>
+                    <p class="evidence-desc">
+                        죽음 앞에서 모두 흩어졌던 제자들은 예수님이 <span>부활</span>하신 후에야 온전한 믿음을 고백하기 시작했습니다.
+                    </p>
+                    <div class="evidence-scripture">요한복음 2장 22절</div>
+                </div>
+
+                <!-- 하나님 -->
+                <div class="evidence-card">
+                    <span class="evidence-num">증거 2</span>
+                    <div class="evidence-title">하나님이 직접 보이신 확실한 확증</div>
+                    <p class="evidence-desc">
+                        하나님께서는 만민이 믿을 수 있도록 예수님을 죽은 자 가운데서 살려 <span>부활</span>의 증거를 몸소 보이셨습니다.
+                    </p>
+                    <div class="evidence-scripture">사도행전 17장 31절</div>
+                </div>
+
+                <!-- 예수님 -->
+                <div class="evidence-card">
+                    <span class="evidence-num">증거 3</span>
+                    <div class="evidence-title">예수님이 남기신 유일한 약속</div>
+                    <p class="evidence-desc">
+                        예수님께서 직접 가리키신 표적은 죽음을 이겨내고 삼 일 만에 살아나실 '요나의 표적', 즉 <span>부활</span>뿐이었습니다.
+                    </p>
+                    <div class="evidence-scripture">마태복음 12장 38-39절</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section>
+            <h2><span>03</span> 부활을 믿는 신앙</h2>
+            <div class="conclusion-box">
+                <div class="conclusion-title">부활은 역사적 사실입니다</div>
+                <div class="conclusion-text">
+                    수많은 <strong>순교자들이 자신의 목숨값으로</strong> 증언한 부활은 가상의 신화가 아닌 실재하는 역사적 사실입니다.
+                </div>
+            </div>
+
+            <div class="footer-note">
+                우리가 세상 풍파에 흔들리지 않고 설 수 있도록,<br>
+                하나님께서는 우리에게 부활이라는 확실한 증거를 선물하셨습니다.
+            </div>
+        </section>
+
+        <!-- Section 4 -->
+        <section>
+            <h2><span>04</span> 오늘의 소감</h2>
+            <div class="reflection-list">
+                <div class="reflection-item">
+                    <strong>💡 깨달음</strong>
+                    <p>부활사건이 기독교인에게 왜 중요한지 알게 되었음.</p>
+                </div>
+                <div class="reflection-item">
+                    <strong>😮 놀라움</strong>
+                    <p>부활사건의 증거들을 역사 속에서도 찾을 수 있다는 게 놀라움.</p>
+                </div>
+                <div class="reflection-item">
+                    <strong>❓ 궁금증</strong>
+                    <p>천주교와 기독교의 차이가 궁금함. 세계사 시간에 배우기로는 천주교가 타락해서 개혁하려고 나온 게 기독교? 개신교?라고 들었는데, 역사 관점에서 어떻게 종교가 흘러가는지, 기독교와 개신교는 다른 건지 궁금함.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>출처: 7/14 교리공부 필기 노트 정리</p>
+    </footer>
+</div>
+
+</body>
+</html>
